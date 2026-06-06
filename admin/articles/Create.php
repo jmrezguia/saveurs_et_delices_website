@@ -7,18 +7,31 @@
 
   <title>Créer un article</title>
 
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <link rel="stylesheet" href="/SAVEURS_ET_DELICES/assets/css/pages/create-article.css">
+ <!-- Styles -->
+<link rel="stylesheet" href="/SAVEURS_ET_DELICES/assets/css/pages/create-article.css">
+
+ <!-- Bibliothèques externes -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+ <!-- Scripts -->
+  <script src="/SAVEURS_ET_DELICES/assets/js/main.js" defer></script>
+  <script src="/SAVEURS_ET_DELICES/assets/js/articles.js" defer></script>
+
 </head>
 
 <body>
 
+<!-- Header -->
 <header class="header">
   <a href="/SAVEURS_ET_DELICES/public-pages/index.php" class="logo">
     <img src="/SAVEURS_ET_DELICES/assets/images/logos/logo.webp"
-      class="logo-img" alt="Logo" width="81" height="66">
+      class="logo-img"
+      alt="Logo"
+      width="81"
+      height="66">
 
     <div class="logo-texts">
       <span class="logo-text">SAVEURS & DÉLICES</span>
@@ -44,6 +57,7 @@
 
 <div class="menu-overlay"></div>
 
+<!-- Contenu principal -->
 <main class="container">
 
   <a href="/SAVEURS_ET_DELICES/admin/Dashboard.php" class="back-link">
@@ -53,12 +67,11 @@
 
   <h1 class="page-title">Créer un nouvel article</h1>
 
+  <!-- Formulaire de création d'article -->
   <form
     id="createArticleForm"
     class="article-form"
     enctype="multipart/form-data">
-
-    <!-- TITRE -->
 
     <div class="form-group">
       <label>Titre de l'article *</label>
@@ -70,8 +83,6 @@
         required>
     </div>
 
-    <!-- AUTEUR -->
-
     <div class="form-group">
       <label>Auteur *</label>
 
@@ -81,8 +92,6 @@
         placeholder="Ex: Sophie Dubois"
         required>
     </div>
-
-    <!-- RESUME -->
 
     <div class="form-group">
       <label>Résumé *</label>
@@ -94,70 +103,58 @@
         required></textarea>
     </div>
 
-    <!-- INGREDIENTS -->
-
-<div class="form-group">
-  <label>Ingrédients *</label>
-
-  <textarea
-    name="ingredients"
-    rows="5"
-    placeholder="Ex: 500g de farine, 3 œufs, 200ml de lait..."
-    required></textarea>
-</div>
-
-<!-- PREPARATION -->
-
-<div class="form-group">
-  <label>Préparation *</label>
-
-  <textarea
-    name="preparation"
-    rows="6"
-    placeholder="Décrivez les étapes de préparation de la recette..."
-    required></textarea>
-</div>
-
-<!-- CUISSON -->
-
-<div class="form-group">
-  <label>Temps de cuisson *</label>
-
-  <input
-    type="text"
-    name="cuisson"
-    placeholder="Ex: 30 min"
-    required>
-</div>
-
-    <!-- GRID -->
-
     <div class="form-group">
-  <label>Catégorie *</label>
+      <label>Ingrédients *</label>
 
-  <select name="id_categorie" required>
-    <option value="">Choisir une catégorie</option>
-    <option value="1">Pâtisserie</option>
-    <option value="2">Soupe</option>
-    <option value="3">Plats principaux</option>
-    <option value="4">Entrée</option>
-    <option value="5">Dessert</option>
-  </select>
-</div>
-
-      <div class="form-group">
-        <label>Image de l'article *</label>
-
-        <input
-          type="file"
-          name="image"
-          accept="image/*"
-          required>
-      </div>
-
+      <textarea
+        name="ingredients"
+        rows="5"
+        placeholder="Ex: 500g de farine, 3 œufs, 200ml de lait..."
+        required></textarea>
     </div>
 
-    <!-- TAGS -->
+    <div class="form-group">
+      <label>Préparation *</label>
+
+      <textarea
+        name="preparation"
+        rows="6"
+        placeholder="Décrivez les étapes de préparation de la recette..."
+        required></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Temps de cuisson *</label>
+
+      <input
+        type="text"
+        name="cuisson"
+        placeholder="Ex: 30 min"
+        required>
+    </div>
+
+    <div class="form-group">
+      <label>Catégorie *</label>
+
+      <select name="id_categorie" required>
+        <option value="">Choisir une catégorie</option>
+        <option value="1">Pâtisserie</option>
+        <option value="2">Soupe</option>
+        <option value="3">Plats principaux</option>
+        <option value="4">Entrée</option>
+        <option value="5">Dessert</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Image de l'article *</label>
+
+      <input
+        type="file"
+        name="image"
+        accept="image/*"
+        required>
+    </div>
 
     <div class="form-group">
 
@@ -186,8 +183,6 @@
 
     </div>
 
-    <!-- CONTENU -->
-
     <div class="form-group">
       <label>Contenu de l'article *</label>
 
@@ -197,8 +192,6 @@
         placeholder="Écrivez le contenu complet de votre article ici..."
         required></textarea>
     </div>
-
-    <!-- ACTIONS -->
 
     <div class="form-actions">
 
@@ -216,12 +209,5 @@
   </form>
 
 </main>
-
-<script src="/SAVEURS_ET_DELICES/assets/js/main.js"></script>
-
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-
-<script src="/SAVEURS_ET_DELICES/assets/js/articles.js"></script>
-
 </body>
 </html>

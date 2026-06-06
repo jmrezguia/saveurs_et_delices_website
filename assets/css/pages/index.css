@@ -1,8 +1,20 @@
-/* ---------------- Reset -------------------- */
+/* ================= RESET ================= */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: #fff;
+  line-height: 1.6;
 }
 
 img {
@@ -18,32 +30,25 @@ ul {
   list-style: none;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* ================= VARIABLES ================= */
 
-/* ----------------- Tokens ------------------- */
 :root {
   --font: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --font-title: Unbounded, Inter, system-ui, sans-serif;
+
   --text: #0f172a;
   --green: #bfccc3;
   --green-dark: #6d8975;
-  --font-title: Unbounded, Inter, system-ui, sans-serif;
-  --trans: .25s ease;
-  --color-title: rgba(255, 255, 255, .88);
-  --border-soft: 1px solid rgba(15, 23, 42, .08);
+  --light-green: #b9c6b3;
   --brown: rgb(132, 85, 52);
   --tag-bg: rgb(249, 211, 162);
-  --light-green:#b9c6b3;
+
+  --color-title: rgba(255, 255, 255, .88);
+  --border-soft: 1px solid rgba(15, 23, 42, .08);
+  --trans: .25s ease;
 }
 
-/* ------------------- Base ----------------- */
-body {
-  font-family: var(--font);
-  color: var(--text);
-  background: #fff;
-  line-height: 1.6;
-}
+/* ================= BASE ================= */
 
 .container {
   width: 100%;
@@ -56,7 +61,12 @@ body {
   padding: 60px 0;
 }
 
-/* ---------------- Animations ---------------- */
+.no-scroll {
+  overflow: hidden;
+}
+
+/* ================= ANIMATIONS ================= */
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -69,27 +79,16 @@ body {
   }
 }
 
-@keyframes slideMenu {
-  from {
-    opacity: 0;
-    transform: translateX(35px);
-  }
+/* ================= HEADER ================= */
 
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/*----------------- Header --------------*/
-.header{
-  width:100%;
-  height:100px;
-  background:#c6d1c1;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:0 70px;
+.header {
+  width: 100%;
+  height: 100px;
+  background: #c6d1c1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 70px;
 }
 
 .logo {
@@ -109,7 +108,7 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   font-weight: 600;
   font-size: 22px;
-  color: #6d8975;
+  color: var(--green-dark);
   letter-spacing: 1.1px;
 }
 
@@ -120,39 +119,38 @@ body {
   font-weight: 600;
 }
 
-.nav{
-  display:flex;
-  gap:50px;
+.nav {
+  display: flex;
+  gap: 50px;
 }
 
-.nav a{
-  text-decoration:none;
-  color:#222;
-  font-size:14px;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  transition:0.3s;
+.nav a {
+  text-decoration: none;
+  color: #222;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--trans);
 }
 
-.nav a:hover{
-  color:#80906f;
+.nav a:hover {
+  color: #80906f;
 }
 
-.login{
-  text-decoration:none;
-  color:#22222290;
-  font-weight:bold;
-  display:flex;
-  align-items:center;
-  gap:8px;
+.login {
+  text-decoration: none;
+  color: #22222290;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.login:hover{
-  color:#d9534f;
+.login:hover {
+  color: #d9534f;
 }
 
-/* Toggle */
 .nav-toggle {
   display: none;
   background: transparent;
@@ -163,11 +161,8 @@ body {
   z-index: 1200;
 }
 
-.no-scroll {
-  overflow: hidden;
-}
+/* ================= HERO ================= */
 
-/*----------- Hero ------------------ */
 .hero {
   position: relative;
   z-index: 1;
@@ -177,16 +172,12 @@ body {
   justify-content: center;
   text-align: center;
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, .4) 0%, rgba(0, 0, 0, .25) 50%, rgba(0, 0, 0, .1) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, .4), rgba(0, 0, 0, .25), rgba(0, 0, 0, .1)),
     url("/SAVEURS_ET_DELICES/assets/images/background/hero-image-1920.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-}
-
-.hero-overlay {
-  display: none;
 }
 
 .hero-inner {
@@ -230,10 +221,10 @@ body {
 }
 
 .search-input {
+  width: 100%;
   border: none;
   outline: none;
   background: transparent;
-  width: 100%;
   font-size: 16px;
 }
 
@@ -247,7 +238,8 @@ body {
   color: #555;
 }
 
-/* ---------------- Catégories ---------------- */
+/* ================= CATÉGORIES ================= */
+
 .nav-center {
   display: flex;
   align-items: center;
@@ -275,21 +267,18 @@ body {
   text-decoration: none;
   white-space: nowrap;
   color: inherit;
-  transition: all .25s ease;
+  transition: var(--trans);
 }
 
-.nav-style:hover {
+.nav-style:hover,
+.nav-style.active {
   background: var(--brown);
   color: white;
   transform: translateY(-2px);
 }
 
-.nav-style.active {
-  background: var(--brown);
-  color: white;
-}
+/* ================= ARTICLES ================= */
 
-/* =========== Liste des articles ========== */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -305,6 +294,7 @@ body {
   transition: transform var(--trans), box-shadow var(--trans), border-color var(--trans);
   display: flex;
   flex-direction: column;
+  cursor: pointer;
   animation: fadeUp .8s ease both;
 }
 
@@ -322,7 +312,6 @@ body {
   width: 100%;
   height: 260px;
   object-fit: cover;
-  display: block;
   transition: transform var(--trans);
 }
 
@@ -334,7 +323,7 @@ body {
   position: absolute;
   top: 18px;
   right: 18px;
-  background-color: var(--brown);
+  background: var(--brown);
   color: #fff;
   font-size: 12px;
   font-weight: 700;
@@ -364,15 +353,15 @@ body {
 
 .tag {
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   font-weight: 600;
   color: var(--brown);
   border-radius: 24px;
   padding: 8px 14px;
   white-space: nowrap;
-  background-color: var(--tag-bg);
+  background: var(--tag-bg);
 }
 
 .day {
@@ -398,43 +387,49 @@ body {
   color: var(--brown);
 }
 
-
-
-/* ---------------- Footer ---------------- */
-footer{
-  margin-top:80px;
-  background:var(--light-green);
-  text-align:center;
-  padding:40px 20px;
-  color:white;
+.no-result {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--brown);
 }
 
-footer h3{
-  margin-bottom:10px;
+/* ================= FOOTER ================= */
+
+footer {
+  margin-top: 80px;
+  background: var(--light-green);
+  text-align: center;
+  padding: 40px 20px;
+  color: white;
 }
 
-footer p{
-  margin-bottom:25px;
+footer h3 {
+  margin-bottom: 10px;
 }
 
-.socials{
-  display:flex;
-  justify-content:center;
-  gap:40px;
-  flex-wrap:wrap;
+footer p {
+  margin-bottom: 25px;
 }
 
-.socials a{
-  color:white;
-  text-decoration:none;
-  display:flex;
-  align-items:center;
-  gap:8px;
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.socials a {
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* ================= RESPONSIVE ================= */
 
-/* Tablet */
 @media (max-width: 1024px) {
   .header {
     padding: 0 35px;
@@ -457,7 +452,6 @@ footer p{
   }
 }
 
-/* Header + menu mobile */
 @media (max-width: 900px) {
   .header {
     height: 90px;
@@ -489,11 +483,7 @@ footer p{
     order: 3;
     width: 42px;
     height: 42px;
-    background: transparent;
-    border: none;
-    color: #526e5a;
     font-size: 26px;
-    cursor: pointer;
     z-index: 1301;
   }
 
@@ -503,7 +493,6 @@ footer p{
   }
 
   .login i {
-    font-size: 22px;
     display: none;
   }
 
@@ -515,15 +504,14 @@ footer p{
     max-width: 82vw;
     height: 100vh;
     background: #c6d1c1;
-    display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
     gap: 24px;
     padding: 105px 26px 30px;
     z-index: 1300;
-    transition: right 0.3s ease;
-    box-shadow: -18px 0 40px rgba(0, 0, 0, 0.18);
+    transition: right .3s ease;
+    box-shadow: -18px 0 40px rgba(0, 0, 0, .18);
   }
 
   .nav.open {
@@ -540,24 +528,19 @@ footer p{
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.35);
+    background: rgba(0, 0, 0, .35);
     opacity: 0;
     visibility: hidden;
     z-index: 1299;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+    transition: opacity .3s ease, visibility .3s ease;
   }
 
   .menu-overlay.active {
     opacity: 1;
     visibility: visible;
   }
-
-  .no-scroll {
-    overflow: hidden;
-  }
 }
 
-/* Mobile */
 @media (max-width: 768px) {
   .container {
     padding: 0 18px;
@@ -619,33 +602,16 @@ footer p{
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-  }
-
-  .second-list .nav-list li {
-    width: 100%;
   }
 
   .nav-style {
-    width: 100%;
-    min-width: 0;
     height: 44px;
     padding: 0 10px;
     font-size: 13px;
-    white-space: nowrap;
   }
 
   .cards-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .card-article {
-    width: 100%;
-  cursor: pointer;
-}
   }
 
   .card-article img {
@@ -656,10 +622,6 @@ footer p{
     font-size: 18px;
   }
 
-  .tag-badge {
-    justify-content: flex-start;
-  }
-
   footer {
     margin-top: 50px;
     padding: 35px 16px;
@@ -668,9 +630,8 @@ footer p{
   .socials {
     gap: 20px;
   }
+}
 
-
-/* Small mobile */
 @media (max-width: 600px) {
   .header {
     height: 82px;
@@ -683,12 +644,12 @@ footer p{
 
   .logo-text {
     font-size: 13px;
-    letter-spacing: 0.6px;
+    letter-spacing: .6px;
   }
 
   .logo-sub {
     font-size: 10px;
-    letter-spacing: 0.5px;
+    letter-spacing: .5px;
   }
 
   .login {

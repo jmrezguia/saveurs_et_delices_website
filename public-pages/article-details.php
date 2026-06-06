@@ -1,13 +1,17 @@
 <?php
 
+// Chargement des dépendances
 require_once "../config/Database.php";
 require_once "../models/Article.php";
 
+// Connexion à la base de données
 $database = new Database();
 $pdo = $database->connect();
 
+// Initialisation du modèle Article
 $articleModel = new Article($pdo);
 
+// Récupération de l'article
 $id = $_GET["id"] ?? null;
 
 if (!$id) {
@@ -23,9 +27,11 @@ if (!$article) {
     exit;
 }
 
+// Préparation des données
 $tags = !empty($article["tags"]) ? explode(",", $article["tags"]) : [];
 $ingredients = !empty($article["ingredients"]) ? explode("\n", $article["ingredients"]) : [];
 $preparations = !empty($article["preparation"]) ? explode("\n", $article["preparation"]) : [];
+
 ?>
 
 <!DOCTYPE html>
@@ -44,6 +50,7 @@ $preparations = !empty($article["preparation"]) ? explode("\n", $article["prepar
 
 <body>
 
+<!-- Header -->
 <header class="header">
   <a href="/SAVEURS_ET_DELICES/public-pages/index.php" class="logo">
     <img src="/SAVEURS_ET_DELICES/assets/images/logos/logo.webp"
@@ -84,6 +91,7 @@ $preparations = !empty($article["preparation"]) ? explode("\n", $article["prepar
 
 <div class="menu-overlay"></div>
 
+<!-- Contenu principal -->
 <main class="details-page">
 
   <a href="/SAVEURS_ET_DELICES/public-pages/index.php" class="back-link">
@@ -91,6 +99,7 @@ $preparations = !empty($article["preparation"]) ? explode("\n", $article["prepar
     Retour aux recettes
   </a>
 
+  <!-- Détail de la recette -->
   <article class="details-card">
 
     <div class="details-image">
@@ -207,6 +216,7 @@ $preparations = !empty($article["preparation"]) ? explode("\n", $article["prepar
 
   </article>
 
+  <!-- Commentaires -->
   <section class="comments-section">
 
     <h2>
@@ -239,6 +249,7 @@ $preparations = !empty($article["preparation"]) ? explode("\n", $article["prepar
 
 </main>
 
+<!-- Footer -->
 <footer>
   <h3>© 2025 Saveurs & Délices. Tous droits réservés.</h3>
 
@@ -252,6 +263,5 @@ $preparations = !empty($article["preparation"]) ? explode("\n", $article["prepar
     <a href="#"><i class="fa-brands fa-youtube"></i> SAVEURSDELICES</a>
   </div>
 </footer>
-
 </body>
 </html>

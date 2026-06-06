@@ -1,14 +1,17 @@
 <?php
 
-// Initialisation des dépendances de l’application
+// Chargement des dépendances
 require_once "../config/Database.php";
 require_once "../models/Article.php";
 
+// Connexion à la base de données
 $database = new Database();
 $pdo = $database->connect();
 
+// Initialisation du modèle Article
 $articleModel = new Article($pdo);
 
+// Gestion de la recherche et du filtrage par catégorie
 $idCategorie = $_GET["categorie"] ?? null;
 $search = $_GET["search"] ?? "";
 
@@ -19,6 +22,7 @@ if (!empty($search)) {
 } else {
     $articles = $articleModel->getAll();
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -26,14 +30,10 @@ if (!empty($search)) {
 
 <head>
   <meta charset="UTF-8">
-
-  <!-- Responsive / mobile first -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Saveurs &amp; Délices - Blog culinaire gourmand">
 
-  <!-- SEO -->
-  <meta name="description" content="Saveurs & Délices - Blog culinaire gourmand">
-
-  <title>Saveurs & Délices | Accueil</title>
+  <title>Saveurs &amp; Délices | Accueil</title>
 
   <link rel="stylesheet" href="/SAVEURS_ET_DELICES/assets/css/pages/index.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -43,7 +43,7 @@ if (!empty($search)) {
 
 <body>
 
-  <!-- Header principal -->
+  <!-- Header -->
   <header class="header">
 
     <a
@@ -53,19 +53,17 @@ if (!empty($search)) {
 
       <img
         src="/SAVEURS_ET_DELICES/assets/images/logos/logo.webp"
-        class="logo-img"
-        alt="Logo Saveurs & Délices"
+        alt="Logo Saveurs &amp; Délices"
         width="81"
         height="66">
 
       <div class="logo-texts">
-        <span class="logo-text">SAVEURS & DÉLICES</span>
+        <span class="logo-text">SAVEURS &amp; DÉLICES</span>
         <span class="logo-sub">Blog culinaire gourmand</span>
       </div>
 
     </a>
 
-    <!-- Navigation mobile -->
     <button
       class="nav-toggle"
       aria-label="Ouvrir le menu"
@@ -87,6 +85,7 @@ if (!empty($search)) {
         À propos
       </a>
 
+
       <a href="/SAVEURS_ET_DELICES/public-pages/contact.php">
         <i class="fa-solid fa-envelope" aria-hidden="true"></i>
         Contacts
@@ -105,7 +104,7 @@ if (!empty($search)) {
 
   <main>
 
-    <!-- Hero section -->
+    <!-- Hero -->
     <section id="hero" class="hero">
 
       <div class="container hero-inner">
@@ -118,76 +117,81 @@ if (!empty($search)) {
           Découvrez des recettes authentiques et des conseils culinaires pour sublimer votre cuisine
         </p>
 
-        <!-- Zone de recherche -->
-        <form method="GET" action="index.php" class="hero-search">
+        <!-- Recherche -->
+        <form method="get" action="index.php" class="hero-search">
 
-    <input
-        type="search"
-        name="search"
-        placeholder="Chercher une recette..."
-        class="search-input"
-        aria-label="Rechercher une recette">
+          <input
+            type="search"
+            name="search"
+            placeholder="Chercher une recette..."
+            class="search-input"
+            aria-label="Rechercher une recette"
+            value="<?= htmlspecialchars($search); ?>">
 
-    <button type="submit" hidden></button>
+          <button type="submit" hidden></button>
 
-    <span class="search-badge">
-        <i class="fa-solid fa-magnifying-glass"></i>
-    </span>
+          <span class="search-badge" aria-hidden="true">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </span>
 
-</form>
+        </form>
+
+      </div>
 
     </section>
 
-    <!-- Navigation catégories -->
+    <!-- Catégories -->
     <section id="nav-go" class="section nav-go">
 
       <div class="container">
 
         <div class="nav-center">
 
-          <h2>Catégories:</h2>
+          <h2>Catégories :</h2>
 
           <nav
             class="main-nav second-list"
             aria-label="Catégories de recettes">
 
             <ul class="nav-list">
-  <li>
-    <a href="/SAVEURS_ET_DELICES/public-pages/index.php#article" class="nav-style">
-      Toutes
-    </a>
-  </li>
 
-  <li>
-    <a href="/SAVEURS_ET_DELICES/public-pages/index.php?categorie=3#article" class="nav-style">
-      Plats principaux
-    </a>
-  </li>
+              <li>
+                <a href="/SAVEURS_ET_DELICES/public-pages/index.php#article" class="nav-style">
+                  Toutes
+                </a>
+              </li>
 
-  <li>
-    <a href="/SAVEURS_ET_DELICES/public-pages/index.php?categorie=5#article" class="nav-style">
-      Desserts
-    </a>
-  </li>
+              <li>
+                <a href="/SAVEURS_ET_DELICES/public-pages/index.php?categorie=3#article" class="nav-style">
+                  Plats principaux
+                </a>
+              </li>
 
-  <li>
-    <a href="/SAVEURS_ET_DELICES/public-pages/index.php?categorie=4#article" class="nav-style">
-      Entrées
-    </a>
-  </li>
+              <li>
+                <a href="/SAVEURS_ET_DELICES/public-pages/index.php?categorie=5#article" class="nav-style">
+                  Desserts
+                </a>
+              </li>
 
-  <li>
-    <a href="/SAVEURS_ET_DELICES/public-pages/index.php?categorie=2#article" class="nav-style">
-      Soupes
-    </a>
-  </li>
+              <li>
+                <a href="/SAVEURS_ET_DELICES/public-pages/index.php?categorie=4#article" class="nav-style">
+                  Entrées
+                </a>
+              </li>
 
-  <li>
-    <a href="/SAVEURS_ET_DELICES/public-pages/index.php?categorie=1#article" class="nav-style">
-      Pâtisserie
-    </a>
-  </li>
-</ul>
+              <li>
+                <a href="/SAVEURS_ET_DELICES/public-pages/index.php?categorie=2#article" class="nav-style">
+                  Soupes
+                </a>
+              </li>
+
+              <li>
+                <a href="/SAVEURS_ET_DELICES/public-pages/index.php?categorie=1#article" class="nav-style">
+                  Pâtisserie
+                </a>
+              </li>
+
+            </ul>
 
           </nav>
 
@@ -207,71 +211,89 @@ if (!empty($search)) {
 
         <div class="cards-grid">
 
-          <?php foreach ($articles as $article): ?>
+          <?php if (!empty($articles)): ?>
 
-  <article
-  class="card-article"
-  data-url="/SAVEURS_ET_DELICES/public-pages/article-details.php?id=<?= $article['id']; ?>">
+            <?php foreach ($articles as $article): ?>
 
-    <div class="article-media">
+              <article
+                class="card-article"
+                data-url="/SAVEURS_ET_DELICES/public-pages/article-details.php?id=<?= htmlspecialchars($article['id']); ?>">
 
-      <img
-        src="/SAVEURS_ET_DELICES/uploads/articles/<?= htmlspecialchars($article["image_url"]); ?>"
-        alt="<?= htmlspecialchars($article["titre"]); ?>"
-        loading="lazy">
+                <div class="article-media">
 
-      <span class="article-badge">
-        <?= htmlspecialchars($article["categorie"]); ?>
-      </span>
+                  <img
+                    src="/SAVEURS_ET_DELICES/uploads/articles/<?= htmlspecialchars($article["image_url"]); ?>"
+                    alt="<?= htmlspecialchars($article["titre"]); ?>"
+                    loading="lazy">
 
-    </div>
+                  <span class="article-badge">
+                    <?= htmlspecialchars($article["categorie"]); ?>
+                  </span>
 
-    <h3><?= htmlspecialchars($article["titre"]); ?></h3>
+                </div>
 
-    <p><?= htmlspecialchars($article["resume"]); ?></p>
+                <h3>
+                  <?= htmlspecialchars($article["titre"]); ?>
+                </h3>
 
-    <?php if (!empty($article["tags"])): ?>
+                <p>
+                  <?= htmlspecialchars($article["resume"]); ?>
+                </p>
 
-      <?php $tags = explode(",", $article["tags"]); ?>
+                <?php if (!empty($article["tags"])): ?>
 
-      <div class="tag-badge">
+                  <?php $tags = explode(",", $article["tags"]); ?>
 
-        <?php foreach ($tags as $tag): ?>
+                  <div class="tag-badge">
 
-          <span class="tag">
-            <i class="fa-solid fa-tag" aria-hidden="true"></i>
-            <?= htmlspecialchars(trim($tag)); ?>
-          </span>
+                    <?php foreach ($tags as $tag): ?>
 
-        <?php endforeach; ?>
+                      <?php if (trim($tag) !== ""): ?>
 
-      </div>
+                        <span class="tag">
+                          <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                          <?= htmlspecialchars(trim($tag)); ?>
+                        </span>
 
-    <?php endif; ?>
+                      <?php endif; ?>
 
-    <div class="day">
+                    <?php endforeach; ?>
 
-      <span class="date">
-        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-        <?= date("d/m/Y", strtotime($article["created_at"])); ?>
-      </span>
+                  </div>
 
-      <span class="show">
-        <i class="fa-regular fa-eye" aria-hidden="true"></i>
-        <?= htmlspecialchars($article["vues"]); ?>
-      </span>
+                <?php endif; ?>
 
-    </div>
+                <div class="day">
 
-    <div class="line"></div>
+                  <span class="date">
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                    <?= date("d/m/Y", strtotime($article["created_at"])); ?>
+                  </span>
 
-    <span class="user">
-      Par <?= htmlspecialchars($article["auteur"]); ?>
-    </span>
+                  <span class="show">
+                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                    <?= htmlspecialchars($article["vues"]); ?>
+                  </span>
 
-  </article>
+                </div>
 
-<?php endforeach; ?>
+                <div class="line"></div>
+
+                <span class="user">
+                  Par <?= htmlspecialchars($article["auteur"]); ?>
+                </span>
+
+              </article>
+
+            <?php endforeach; ?>
+
+          <?php else: ?>
+
+            <p class="no-result">
+              Aucun article trouvé.
+            </p>
+
+          <?php endif; ?>
 
         </div>
 
@@ -283,8 +305,9 @@ if (!empty($search)) {
 
   <!-- Footer -->
   <footer>
-        <h3>
-      © 2025 Saveurs & Délices. Tous droits réservés.
+
+    <h3>
+      © 2025 Saveurs &amp; Délices. Tous droits réservés.
     </h3>
 
     <p>
@@ -293,17 +316,29 @@ if (!empty($search)) {
 
     <div class="socials">
 
-    <a href="https://www.instagram.com/saveurs_et_delices_traiteur/" target="_blank" aria-label="Instagram">
+      <a
+        href="https://www.instagram.com/saveurs_et_delices_traiteur/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram">
         <i class="fa-brands fa-instagram" aria-hidden="true"></i>
         SAVEURSDELICES
       </a>
 
-      <a href="https://www.facebook.com/saveursetdelices.net/" target="_blank" aria-label="Facebook">
-        <i class="fa-brands fa-twitter" aria-hidden="true"></i>
+      <a
+        href="https://www.facebook.com/saveursetdelices.net/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook">
+        <i class="fa-brands fa-facebook" aria-hidden="true"></i>
         @saveursdelices
       </a>
 
-      <a href="https://www.youtube.com/channel/UCkjZTxEpBRsdzaHDBz9t2GQ/videos" target="_blank" aria-label="Youtube">
+      <a
+        href="https://www.youtube.com/channel/UCkjZTxEpBRsdzaHDBz9t2GQ/videos"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Youtube">
         <i class="fa-brands fa-youtube" aria-hidden="true"></i>
         SAVEURSDELICES
       </a>

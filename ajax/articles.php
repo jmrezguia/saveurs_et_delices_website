@@ -153,6 +153,32 @@ if ($action === "delete") {
 
     $id = $_POST["id"] ?? null;
 
+    if (!$id) {
+        echo json_encode([
+            "success" => false,
+            "message" => "ID article manquant"
+        ]);
+        exit;
+    }
+
+    $oldArticle = $article->getById($id);
+
+    if (!$oldArticle) {
+        echo json_encode([
+            "success" => false,
+            "message" => "Article introuvable"
+        ]);
+        exit;
+    }
+
+    if (!empty($oldArticle["image_url"])) {
+        $imagePath = __DIR__ . "/../uploads/articles/" . $oldArticle["image_url"];
+
+        if (file_exists($imagePath)) {
+            unlink($imagePath);
+        }
+    }
+
     $success = $article->delete($id);
 
     echo json_encode([
