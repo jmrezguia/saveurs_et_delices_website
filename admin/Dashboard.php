@@ -184,8 +184,8 @@ $articles = $articleModel->getAll();
               </td>
 
               <td data-label="Auteur">
-                Admin
-              </td>
+               <?= htmlspecialchars($article["auteur"]); ?>
+                 </td>
 
               <td data-label="Date">
                 <?= date("d/m/Y", strtotime($article["created_at"])); ?>
@@ -256,3 +256,4 @@ $articles = $articleModel->getAll();
 
 </body>
 </html>
+

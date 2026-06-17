@@ -9,18 +9,15 @@ $(document).ready(function () {
     formData.append("action", "create");
 
     $.ajax({
-      url: "/SAVEURS_ET_DELICES/ajax/articles.php",
+      url: "/SAVEURS_ET_DELICES/controllers/ArticleController.php",
       type: "POST",
       data: formData,
       processData: false,
       contentType: false,
       cache: false,
+      dataType: "json",
 
       success: function (response) {
-        if (typeof response === "string") {
-          response = JSON.parse(response);
-        }
-
         alert(response.message);
 
         if (response.success) {
@@ -45,18 +42,15 @@ $(document).ready(function () {
     formData.append("action", "update");
 
     $.ajax({
-      url: "/SAVEURS_ET_DELICES/ajax/articles.php",
+      url: "/SAVEURS_ET_DELICES/controllers/ArticleController.php",
       type: "POST",
       data: formData,
       processData: false,
       contentType: false,
       cache: false,
+      dataType: "json",
 
       success: function (response) {
-        if (typeof response === "string") {
-          response = JSON.parse(response);
-        }
-
         alert(response.message);
 
         if (response.success) {
@@ -77,7 +71,7 @@ $(document).ready(function () {
 
     if (confirm("Voulez-vous vraiment supprimer cet article ?")) {
       $.ajax({
-        url: "/SAVEURS_ET_DELICES/ajax/articles.php",
+        url: "/SAVEURS_ET_DELICES/controllers/ArticleController.php",
         type: "POST",
         data: {
           action: "delete",
@@ -93,7 +87,8 @@ $(document).ready(function () {
           }
         },
 
-        error: function () {
+        error: function (xhr) {
+          console.log(xhr.responseText);
           alert("Erreur AJAX lors de la suppression");
         },
       });
@@ -106,61 +101,60 @@ $(document).ready(function () {
   });
 
   // AJOUTER TAG
+  let tagsArray = [];
 
+  if ($("#tagsHidden").val()) {
+    $("#tagsHidden")
+      .val()
+      .split(",")
+      .forEach(function (tag) {
+        tag = tag.trim();
 
-// AJOUTER TAG
+        if (tag !== "" && !tagsArray.includes(tag)) {
+          tagsArray.push(tag);
+        }
+      });
+  }
 
-let tagsArray = [];
+  $("#tagsHidden").val(tagsArray.join(","));
 
-$("#tagsHidden").val()
-  .split(",")
-  .forEach(function (tag) {
-    tag = tag.trim();
+  $(".btn-tag").on("click", function () {
+    const input = $("#tagInput");
+    const value = input.val().trim();
 
-    if (tag !== "" && !tagsArray.includes(tag)) {
-      tagsArray.push(tag);
+    if (value === "") {
+      alert("Veuillez saisir un tag");
+      return;
     }
-  });
 
-$("#tagsHidden").val(tagsArray.join(","));
+    if (tagsArray.includes(value)) {
+      alert("Ce tag existe déjà");
+      input.val("");
+      return;
+    }
 
-$(".btn-tag").on("click", function () {
-  const input = $("#tagInput");
-  const value = input.val().trim();
+    tagsArray.push(value);
+    $("#tagsHidden").val(tagsArray.join(","));
 
-  if (value === "") {
-    alert("Veuillez saisir un tag");
-    return;
-  }
+    $(".tags-list").append(`
+      <span class="tag-item" data-tag="${value}">
+        ${value}
+        <i class="fa-solid fa-xmark remove-tag"></i>
+      </span>
+    `);
 
-  if (tagsArray.includes(value)) {
-    alert("Ce tag existe déjà");
     input.val("");
-    return;
-  }
-
-  tagsArray.push(value);
-  $("#tagsHidden").val(tagsArray.join(","));
-
-  $(".tags-list").append(`
-    <span class="tag-item" data-tag="${value}">
-      ${value}
-      <i class="fa-solid fa-xmark remove-tag"></i>
-    </span>
-  `);
-
-  input.val("");
-});
-
-$(document).on("click", ".remove-tag", function () {
-  const tag = $(this).parent().data("tag");
-
-  tagsArray = tagsArray.filter(function (item) {
-    return item !== tag;
   });
 
-  $("#tagsHidden").val(tagsArray.join(","));
+  // SUPPRIMER TAG
+  $(document).on("click", ".remove-tag", function () {
+    const tag = $(this).parent().data("tag");
 
-  $(this).parent().remove();
-});
+    tagsArray = tagsArray.filter(function (item) {
+      return item !== tag;
+    });
+
+    $("#tagsHidden").val(tagsArray.join(","));
+    $(this).parent().remove();
+  });
 });

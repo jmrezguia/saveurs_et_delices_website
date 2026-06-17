@@ -89,6 +89,7 @@ $preparations = !empty($article["preparation"]) ? explode("\n", $article["prepar
   </a>
 </header>
 
+
 <div class="menu-overlay"></div>
 
 <!-- Contenu principal -->
