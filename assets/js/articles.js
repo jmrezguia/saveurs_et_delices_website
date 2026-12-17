@@ -9,7 +9,7 @@ $(document).ready(function () {
     formData.append("action", "create");
 
     $.ajax({
-      url: "/SAVEURS_ET_DELICES/controllers/ArticleController.php",
+      url: "/controllers/ArticleController.php",
       type: "POST",
       data: formData,
       processData: false,
@@ -21,7 +21,7 @@ $(document).ready(function () {
         alert(response.message);
 
         if (response.success) {
-          window.location.href = "/SAVEURS_ET_DELICES/admin/Dashboard.php";
+          window.location.href = "/admin/Dashboard.php";
         }
       },
 
@@ -42,7 +42,7 @@ $(document).ready(function () {
     formData.append("action", "update");
 
     $.ajax({
-      url: "/SAVEURS_ET_DELICES/controllers/ArticleController.php",
+      url: "/controllers/ArticleController.php",
       type: "POST",
       data: formData,
       processData: false,
@@ -54,7 +54,7 @@ $(document).ready(function () {
         alert(response.message);
 
         if (response.success) {
-          window.location.href = "/SAVEURS_ET_DELICES/admin/Dashboard.php";
+          window.location.href = "/admin/Dashboard.php";
         }
       },
 
@@ -71,7 +71,7 @@ $(document).ready(function () {
 
     if (confirm("Voulez-vous vraiment supprimer cet article ?")) {
       $.ajax({
-        url: "/SAVEURS_ET_DELICES/controllers/ArticleController.php",
+        url: "/controllers/ArticleController.php",
         type: "POST",
         data: {
           action: "delete",
@@ -97,7 +97,7 @@ $(document).ready(function () {
 
   // ANNULER
   $(".btn-cancel").on("click", function () {
-    window.location.href = "/SAVEURS_ET_DELICES/admin/Dashboard.php";
+    window.location.href = "/admin/Dashboard.php";
   });
 
   // AJOUTER TAG

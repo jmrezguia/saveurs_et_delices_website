@@ -1,9 +1,12 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/SAVEURS_ET_DELICES/assets/css/pages/contact.css">
+    <link rel="stylesheet" href="/assets/css/pages/contact.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <title>Contact - Saveurs & Délices</title>
 </head>
@@ -16,8 +19,8 @@
    <!-- ======================= HEADER ======================= -->
  <header class="header">
 
-   <a href="/SAVEURS_ET_DELICES/public-pages/index.php" class="logo" aria-label="Aller à l'accueil">
-        <img src="/SAVEURS_ET_DELICES/assets/images/logos/logo.webp"
+   <a href="/index.php" class="logo" aria-label="Aller à l'accueil">
+        <img src="/assets/images/logos/logo.webp"
          class="logo-img"
           alt="Logo Saveurs & Délices"
           width="81"
@@ -32,27 +35,29 @@
 
     <nav class="nav">
 
-      <a href="#">
+      <a href="/index.php">
         <i class="fa-solid fa-house"></i>
         Accueil
       </a>
 
-      <a href="#">
+      <a href="/apropos.php">
         <i class="fa-solid fa-circle-info"></i>
         À propos
       </a>
 
-      <a href="#">
+      <a href="/contact.php">
         <i class="fa-solid fa-envelope"></i>
         Contacts
       </a>
 
     </nav>
 
-    <a href="#" class="login">
-      <i class="fa-solid fa-arrow-right-to-bracket"></i>
-      Connexion
+    <?php if (isset($_SESSION['admin_id'])): ?>
+    <a href="/admin/Dashboard.php" class="login" aria-label="Administration">
+        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+        Administration
     </a>
+<?php endif; ?>
 
   </header>
     <!-------

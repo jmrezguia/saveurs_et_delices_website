@@ -1,0 +1,388 @@
+/* 
+   SAVEURS & DÉLICES — Page Administration / Commentaires
+   commentaires-s&d.css
+*/
+
+
+/*  Remise à zéro des marges par défaut du navigateur */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/*  Style général de la page  */
+body {
+    font-family: Georgia, serif;
+    background-color: white;
+    color: #2d2a26;
+}
+
+
+/* 
+   BARRE DE NAVIGATION
+*/
+
+.header{
+  width:100%;
+  height:100px;
+  background:#c6d1c1;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 70px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.logo-texts {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-text {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: #6d8975;
+  letter-spacing: 1.1px;
+}
+
+.logo-sub {
+  font-size: 16px;
+  letter-spacing: 1.1px;
+  color: brown;
+  font-weight: 600;
+}
+
+.nav{
+  display:flex;
+  gap:50px;
+}
+
+.nav a{
+  text-decoration:none;
+  color:#222;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  transition:0.3s;
+}
+
+.nav a:hover{
+  color:#80906f;
+}
+
+.login{
+  text-decoration:none;
+  color:#22222290;
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.login:hover{
+  color:#d9534f;
+}
+
+
+/* 
+   PANNEAU D'ADMINISTRATION
+*/
+
+.panneau-admin {
+    background-color: white;
+    padding: 24px 28px 28px;
+    border-bottom: 1px solid #d4ccbf;   /* séparateur avec la section dessous */
+}
+
+/* Titre "Administration" avec son icône */
+.titre-admin {
+    font-size: 1.35rem;
+    font-weight: bold;
+    font-family: Georgia, serif;
+    color: #2d2a26;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.titre-admin i {
+    font-size: 1.1rem;
+    color: #2d2a26;
+}
+
+/* Ligne de navigation : Articles / Commentaires / Statistiques */
+.nav-admin {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;  /* icône + bouton alignés par le bas */
+    justify-content: space-evenly;
+}
+
+/* Bloc individuel : icône empilée au-dessus du bouton */
+.item-admin {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+/* Icône au-dessus du bouton */
+.icone-admin {
+    font-size: 1.3rem;
+    color: #2d2a26;
+}
+
+/* Bouton pill (Articles, Commentaires, Statistiques) */
+.bouton-admin {
+    display: inline-block;
+    padding: 10px 0;
+    width: 79%;
+    text-align: center;
+    background-color: #8B9D83;
+    border: 1.5px solid #8B9D83;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-family: Arial, sans-serif;
+    color: white ;
+    text-decoration: none;
+    cursor: pointer;
+     
+}
+
+.bouton-admin:hover {
+    background-color: #8B9D83;
+    color: #ffffff;
+}
+
+/* État actif : onglet courant mis en valeur */
+.bouton-admin--actif {
+    background-color: #8B9D83;
+    color: #ffffff;
+}
+
+
+/* ============================================
+   SECTION MODÉRATION DES COMMENTAIRES
+   ============================================ */
+
+.section-moderation {
+    padding: 32px 40px 52px;
+}
+
+/* Titre "Modération des commentaires" */
+.titre-moderation {
+    font-size: 1.3rem;
+    font-weight: bold;
+    font-family: Georgia, serif;
+    color: #2d2a26;
+    margin-bottom: 22px;
+}
+
+
+/* 
+   CARTES COMMENTAIRES
+*/
+
+.carte-commentaire {
+    background-color: #ffffff;
+    border: 2px solid #22c55e;      /* vert vif : commentaire approuvé */
+    border-radius: 10px;
+    padding: 20px 26px;
+    margin-bottom: 16px;
+}
+
+/* En-tête : auteur + date + article à gauche  /  statut à droite */
+.entete-commentaire {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+/* Bloc gauche : auteur, date, article */
+.infos-auteur {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Auteur et date sur la même ligne */
+.ligne-auteur {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nom-auteur {
+    font-weight: bold;
+    font-size: 0.95rem;
+    font-family: Arial, sans-serif;
+    color: #2d2a26;
+}
+
+.date-commentaire {
+    font-size: 0.85rem;
+    color: #6b6560;
+    font-family: Arial, sans-serif;
+}
+
+/* Nom de l'article commenté */
+.article-ref {
+    font-size: 0.80rem;
+    color: #6b6560;
+    font-family: Arial, sans-serif;
+}
+
+/* Badge de statut (Approuvé / En attente…) */
+.statut {
+    font-size: 0.88rem;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.statut--approuve {
+    color: #22c55e;     /* vert : même couleur que la bordure de la carte */
+}
+
+/* Texte du commentaire */
+.texte-commentaire {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #2d2a26;
+    margin-bottom: 16px;
+}
+
+/* Zone des boutons d'action */
+.actions-commentaire {
+    display: flex;
+    gap: 10px;
+}
+
+/* Bouton "Rejeter" — ambre */
+.bouton-rejeter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px;
+    background-color: #d97706;      /* ambre doré */
+    color: #ffffff;
+    border: none;
+    border-radius: 22px;
+    font-size: 0.85rem;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.bouton-rejeter:hover {
+    background-color: #b45309; /* ambre plus foncé au survol */
+}
+
+/* Bouton "Supprimer" — rouge */
+.bouton-supprimer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px;
+    background-color: #dc2626;      /* rouge vif */
+    color: #ffffff;
+    border: none;
+    border-radius: 22px;
+    font-size: 0.85rem;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.bouton-supprimer:hover {
+    background-color: #b91c1c; /* rouge plus foncé au survol */
+}
+
+
+/* 
+   PIED DE PAGE
+*/
+
+/* ---------------- Footer ---------------- */
+footer{
+  margin-top:80px;
+  background:#b9c6b3;
+  text-align:center;
+  padding:40px 20px;
+  color:white;
+}
+
+footer h3{
+  margin-bottom:10px;
+}
+
+footer p{
+  margin-bottom:25px;
+}
+
+.socials{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  flex-wrap:wrap;
+}
+
+.socials a{
+  color:white;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+
+/* 
+   VERSION MOBILE (écrans < 660px)
+*/
+
+@media (max-width: 660px) {
+
+    /* Masquer les liens de navigation sur mobile */
+    .liens-nav {
+        display: none;
+    }
+
+    /* Admin nav en colonne, centré */
+    .nav-admin {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    /* Réduire les marges de la section commentaires */
+    .section-moderation {
+        padding: 20px 14px 32px;
+    }
+
+    /* Panneau admin */
+    .panneau-admin {
+        padding: 18px 14px 22px;
+    }
+
+    /* Liens sociaux en colonne */
+    .liens-sociaux {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+}

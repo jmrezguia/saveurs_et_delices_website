@@ -4,10 +4,10 @@
 
 class Database{
 
-private $host= "localhost";
-private $dbname = "saveurs_et_delices";
-private $username = "root";
-private $password = "";
+private $host = "mysql-jihenmah.alwaysdata.net";
+    private $dbname = "jihenmah_saveurs";
+    private $username = "jihenmah";
+    private $password = "0745476033";
 
 public function connect(){
     try{

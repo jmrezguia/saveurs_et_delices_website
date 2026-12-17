@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -11,14 +13,14 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
  <!-- Styles -->
-<link rel="stylesheet" href="/SAVEURS_ET_DELICES/assets/css/pages/create-article.css">
+<link rel="stylesheet" href="/assets/css/pages/create-article.css">
 
  <!-- Bibliothèques externes -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
  <!-- Scripts -->
-  <script src="/SAVEURS_ET_DELICES/assets/js/main.js" defer></script>
-  <script src="/SAVEURS_ET_DELICES/assets/js/articles.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/articles.js" defer></script>
 
 </head>
 
@@ -26,8 +28,8 @@
 
 <!-- Header -->
 <header class="header">
-  <a href="/SAVEURS_ET_DELICES/public-pages/index.php" class="logo">
-    <img src="/SAVEURS_ET_DELICES/assets/images/logos/logo.webp"
+  <a href="/index.php" class="logo">
+    <img src="/assets/images/logos/logo.webp"
       class="logo-img"
       alt="Logo"
       width="81"
@@ -44,12 +46,12 @@
   </button>
 
   <nav class="nav">
-    <a href="#"><i class="fa-solid fa-house"></i> Accueil</a>
-    <a href="#"><i class="fa-solid fa-circle-info"></i> À propos</a>
-    <a href="#"><i class="fa-solid fa-envelope"></i> Contacts</a>
+    <a href="/index.php"><i class="fa-solid fa-house"></i> Accueil</a>
+    <a href="/apropos.php"><i class="fa-solid fa-circle-info"></i> À propos</a>
+    <a href="/contact.php"><i class="fa-solid fa-envelope"></i> Contacts</a>
   </nav>
 
-  <a href="#" class="logout">
+  <a href="/Logout.php" class="logout">
     <i class="fa-solid fa-right-from-bracket"></i>
     Déconnexion
   </a>
@@ -60,7 +62,7 @@
 <!-- Contenu principal -->
 <main class="container">
 
-  <a href="/SAVEURS_ET_DELICES/admin/Dashboard.php" class="back-link">
+  <a href="/admin/Dashboard.php" class="back-link">
     <i class="fa-solid fa-arrow-left"></i>
     Retour à l'administration
   </a>
@@ -137,13 +139,15 @@
       <label>Catégorie *</label>
 
       <select name="id_categorie" required>
-        <option value="">Choisir une catégorie</option>
-        <option value="1">Pâtisserie</option>
-        <option value="2">Soupe</option>
-        <option value="3">Plats principaux</option>
-        <option value="4">Entrée</option>
-        <option value="5">Dessert</option>
-      </select>
+    <option value="">Choisir une catégorie</option>
+
+    <?php foreach ($categories as $categorie): ?>
+        <option value="<?= htmlspecialchars($categorie['id_categories']) ?>">
+            <?= htmlspecialchars($categorie['nom']) ?>
+        </option>
+    <?php endforeach; ?>
+
+</select>
     </div>
 
     <div class="form-group">

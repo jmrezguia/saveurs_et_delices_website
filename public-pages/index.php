@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 // Chargement des dépendances
 require_once "../config/Database.php";
@@ -35,10 +36,10 @@ if (!empty($search)) {
 
   <title>Saveurs &amp; Délices | Accueil</title>
 
-  <link rel="stylesheet" href="/SAVEURS_ET_DELICES/assets/css/pages/index.css">
+  <link rel="stylesheet" href="/assets/css/pages/index.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <script src="/SAVEURS_ET_DELICES/assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
 </head>
 
 <body>
@@ -47,12 +48,12 @@ if (!empty($search)) {
   <header class="header">
 
     <a
-      href="/SAVEURS_ET_DELICES/public-pages/index.php"
+      href="/index.php"
       class="logo"
       aria-label="Retour à l'accueil">
 
       <img
-        src="/SAVEURS_ET_DELICES/assets/images/logos/logo.webp"
+        src="/assets/images/logos/logo.webp"
         alt="Logo Saveurs &amp; Délices"
         width="81"
         height="66">
@@ -75,28 +76,30 @@ if (!empty($search)) {
 
     <nav class="nav" aria-label="Navigation principale">
 
-      <a href="/SAVEURS_ET_DELICES/public-pages/index.php">
+      <a href="/index.php">
         <i class="fa-solid fa-house" aria-hidden="true"></i>
         Accueil
       </a>
 
-      <a href="/SAVEURS_ET_DELICES/public-pages/apropos.php">
+      <a href="/apropos.php">
         <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
         À propos
       </a>
 
 
-      <a href="/SAVEURS_ET_DELICES/public-pages/contact.php">
+      <a href="/contact.php">
         <i class="fa-solid fa-envelope" aria-hidden="true"></i>
         Contacts
       </a>
 
     </nav>
 
-    <a href="/SAVEURS_ET_DELICES/Login.php" class="login" aria-label="Connexion">
-      <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>
-      Connexion
+    <?php if (isset($_SESSION['admin_id'])): ?>
+    <a href="/admin/Dashboard.php" class="login" aria-label="Administration">
+        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+        Administration
     </a>
+<?php endif; ?>
 
   </header>
 
@@ -156,37 +159,37 @@ if (!empty($search)) {
             <ul class="nav-list">
 
               <li>
-                <a href="/SAVEURS_ET_DELICES/public-pages/index.php#article" class="nav-style">
+                <a href="/index.php#article" class="nav-style">
                   Toutes
                 </a>
               </li>
 
               <li>
-                <a href="/SAVEURS_ET_DELICES/public-pages/index.php?categorie=3#article" class="nav-style">
+                <a href="/index.php?categorie=3#article" class="nav-style">
                   Plats principaux
                 </a>
               </li>
 
               <li>
-                <a href="/SAVEURS_ET_DELICES/public-pages/index.php?categorie=5#article" class="nav-style">
+                <a href="/index.php?categorie=5#article" class="nav-style">
                   Desserts
                 </a>
               </li>
 
               <li>
-                <a href="/SAVEURS_ET_DELICES/public-pages/index.php?categorie=4#article" class="nav-style">
+                <a href="/index.php?categorie=4#article" class="nav-style">
                   Entrées
                 </a>
               </li>
 
               <li>
-                <a href="/SAVEURS_ET_DELICES/public-pages/index.php?categorie=2#article" class="nav-style">
+                <a href="/index.php?categorie=2#article" class="nav-style">
                   Soupes
                 </a>
               </li>
 
               <li>
-                <a href="/SAVEURS_ET_DELICES/public-pages/index.php?categorie=1#article" class="nav-style">
+                <a href="/index.php?categorie=1#article" class="nav-style">
                   Pâtisserie
                 </a>
               </li>
@@ -217,17 +220,17 @@ if (!empty($search)) {
 
               <article
                 class="card-article"
-                data-url="/SAVEURS_ET_DELICES/public-pages/article-details.php?id=<?= htmlspecialchars($article['id']); ?>">
+                data-url="/article-details.php?id=<?= htmlspecialchars($article['id']); ?>">
 
                 <div class="article-media">
 
                   <img
-                    src="/SAVEURS_ET_DELICES/uploads/articles/<?= htmlspecialchars($article["image_url"]); ?>"
+                    src="/uploads/articles/<?= htmlspecialchars($article["image_url"]); ?>"
                     alt="<?= htmlspecialchars($article["titre"]); ?>"
                     loading="lazy">
 
                   <span class="article-badge">
-                    <?= htmlspecialchars($article["categorie"]); ?>
+                    <?= htmlspecialchars($article["nom_categorie"] ?? '', ENT_QUOTES, 'UTF-8'); ?>
                   </span>
 
                 </div>

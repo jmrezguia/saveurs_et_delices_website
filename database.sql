@@ -1,5 +1,4 @@
-CREATE DATABASE IF NOT EXISTS saveurs_et_delices;
-USE saveurs_et_delices;
+
 
 CREATE TABLE IF NOT EXISTS articles (
     id INT AUTO_INCREMENT PRIMARY KEY,

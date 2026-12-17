@@ -42,7 +42,7 @@ $preparations = !empty($article["preparation"]) ? explode("\n", $article["prepar
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= htmlspecialchars($article["titre"]); ?> | Saveurs & Délices</title>
 
-  <link rel="stylesheet" href="/SAVEURS_ET_DELICES/assets/css/pages/article-details.css">
+  <link rel="stylesheet" href="/assets/css/pages/article-details.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <script src="/SAVEURS_ET_DELICES/assets/js/main.js" defer></script>
@@ -52,8 +52,8 @@ $preparations = !empty($article["preparation"]) ? explode("\n", $article["prepar
 
 <!-- Header -->
 <header class="header">
-  <a href="/SAVEURS_ET_DELICES/public-pages/index.php" class="logo">
-    <img src="/SAVEURS_ET_DELICES/assets/images/logos/logo.webp"
+  <a href="/public-pages/index.php" class="logo">
+    <img src="/assets/images/logos/logo.webp"
       class="logo-img"
       alt="Logo Saveurs & Délices"
       width="81"
@@ -70,23 +70,25 @@ $preparations = !empty($article["preparation"]) ? explode("\n", $article["prepar
   </button>
 
   <nav class="nav">
-    <a href="/SAVEURS_ET_DELICES/public-pages/index.php">
+    <a href="/index.php">
       <i class="fa-solid fa-house"></i> Accueil
     </a>
 
-    <a href="#">
+    <a href="/apropos.php">
       <i class="fa-solid fa-circle-info"></i> À propos
     </a>
 
-    <a href="#">
+    <a href="/contact.php">
       <i class="fa-solid fa-envelope"></i> Contacts
     </a>
   </nav>
 
-  <a href="#" class="login">
-    <i class="fa-solid fa-arrow-right-to-bracket"></i>
-    Connexion
-  </a>
+  <?php if (isset($_SESSION['admin_id'])): ?>
+    <a href="/admin/Dashboard.php" class="login" aria-label="Administration">
+        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+        Administration
+    </a>
+<?php endif; ?>
 </header>
 
 
@@ -95,7 +97,7 @@ $preparations = !empty($article["preparation"]) ? explode("\n", $article["prepar
 <!-- Contenu principal -->
 <main class="details-page">
 
-  <a href="/SAVEURS_ET_DELICES/public-pages/index.php" class="back-link">
+  <a href="/public-pages/index.php" class="back-link">
     <i class="fa-solid fa-arrow-left"></i>
     Retour aux recettes
   </a>
@@ -105,11 +107,11 @@ $preparations = !empty($article["preparation"]) ? explode("\n", $article["prepar
 
     <div class="details-image">
       <img
-        src="/SAVEURS_ET_DELICES/uploads/articles/<?= htmlspecialchars($article["image_url"]); ?>"
+        src="/uploads/articles/<?= htmlspecialchars($article["image_url"]); ?>"
         alt="<?= htmlspecialchars($article["titre"]); ?>">
 
       <span class="category-badge">
-        <?= htmlspecialchars($article["categorie"]); ?>
+        <?= htmlspecialchars($article["categorie"] ?? ""); ?>
       </span>
     </div>
 

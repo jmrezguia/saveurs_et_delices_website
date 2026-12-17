@@ -12,7 +12,7 @@ class Article {
     public function getAll() {
         $sql = "SELECT 
                     articles.*,
-                    categories.nom AS categorie,
+                    categories.nom AS nom_categorie,
                     GROUP_CONCAT(tags.nom SEPARATOR ',') AS tags
                 FROM articles
                 LEFT JOIN categories 
@@ -33,7 +33,7 @@ class Article {
     public function getById($id) {
         $sql = "SELECT 
                     articles.*,
-                    categories.nom AS categorie,
+                    categories.nom AS nom_categorie,
                     GROUP_CONCAT(tags.nom SEPARATOR ',') AS tags
                 FROM articles
                 LEFT JOIN categories 
@@ -54,7 +54,7 @@ class Article {
     public function getByCategory($idCategorie) {
         $sql = "SELECT 
                     articles.*,
-                    categories.nom AS categorie,
+                    categories.nom AS nom_categorie,
                     GROUP_CONCAT(tags.nom SEPARATOR ',') AS tags
                 FROM articles
                 LEFT JOIN categories 
@@ -219,7 +219,7 @@ class Article {
 
     $sql = "SELECT
                 articles.*,
-                categories.nom AS categorie,
+                categories.nom AS nom_categorie,
                 GROUP_CONCAT(tags.nom SEPARATOR ',') AS tags
             FROM articles
             LEFT JOIN categories

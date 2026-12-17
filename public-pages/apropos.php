@@ -1,9 +1,12 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../assets/css/pages/apropos.css">
+    <link rel="stylesheet" href="/assets/css/pages/apropos.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <title>À propos | Saveurs & Délices</title>
 </head>
@@ -11,8 +14,8 @@
 
     <!-- En-tête du site -->
     <header class="en-tete">
-        <a href="/SAVEURS_ET_DELICES/public-pages/index.php" class="logo">
-            <img src="/SAVEURS_ET_DELICES/assets/images/logos/logo.webp" class="logo-img" alt="Logo Saveurs & Délices" width="81" height="66">
+        <a href="/index.php" class="logo">
+            <img src="/assets/images/logos/logo.webp" class="logo-img" alt="Logo Saveurs & Délices" width="81" height="66">
             <div class="logo-textes">
                 <span class="logo-titre">SAVEURS & DÉLICES</span>
                 <span class="logo-sous-titre">Blog culinaire gourmand</span>
@@ -20,14 +23,17 @@
         </a>
          
         <nav class="navigation" id="navigationPrincipale">
-            <a href="/SAVEURS_ET_DELICES/public-pages/index.php"><i class="fa-solid fa-house"></i> Accueil</a>
-            <a href="/SAVEURS_ET_DELICES/public-pages/apropos.php" class="actif"><i class="fa-solid fa-circle-info"></i> À propos</a>
-            <a href="contact.php"><i class="fa-solid fa-envelope"></i> Contact</a>
+            <a href="/index.php"><i class="fa-solid fa-house"></i> Accueil</a>
+            <a href="/apropos.php" class="actif"><i class="fa-solid fa-circle-info"></i> À propos</a>
+            <a href="/contact.php"><i class="fa-solid fa-envelope"></i> Contact</a>
         </nav>
          
-        <a href="/SAVEURS_ET_DELICES/Login.php" class="connexion">
-            <i class="fa-solid fa-arrow-right-to-bracket"></i> Connexion
-        </a>
+        <?php if (isset($_SESSION['admin_id'])): ?>
+    <a href="/admin/Dashboard.php" class="login" aria-label="Administration">
+        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+        Administration
+    </a>
+<?php endif; ?>
 
         <button class="declencheur-menu" id="declencheurMenu" aria-label="Ouvrir le menu">
             <i class="fa-solid fa-bars"></i>

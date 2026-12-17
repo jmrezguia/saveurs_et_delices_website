@@ -1,8 +1,15 @@
 <?php
 
+session_start();
+
+if (!isset($_SESSION['admin_id'])) {
+    header("Location: /Login.php");
+    exit;
+}
+
 // Chargement des dépendances
-require_once "../config/Database.php";
-require_once "../models/Article.php";
+require_once __DIR__ . '/../../config/Database.php';
+require_once __DIR__ . '/../../models/Article.php';
 
 // Connexion à la base de données
 $database = new Database();
@@ -26,11 +33,11 @@ $articles = $articleModel->getAll();
   <title>Administration</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="/SAVEURS_ET_DELICES/assets/css/pages/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/pages/dashboard.css">
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="/SAVEURS_ET_DELICES/assets/js/main.js" defer></script>
-  <script src="/SAVEURS_ET_DELICES/assets/js/articles.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/articles.js" defer></script>
 </head>
 
 <body>
@@ -38,9 +45,9 @@ $articles = $articleModel->getAll();
   <!-- Header -->
   <header class="header">
 
-    <a href="/SAVEURS_ET_DELICES/public-pages/index.php" class="logo" aria-label="Retour à l'accueil">
+    <a href="/index.php" class="logo" aria-label="Retour à l'accueil">
       <img
-        src="/SAVEURS_ET_DELICES/assets/images/logos/logo.webp"
+        src="/assets/images/logos/logo.webp"
         class="logo-img"
         alt="Logo Saveurs & Délices"
         width="81"
@@ -57,23 +64,23 @@ $articles = $articleModel->getAll();
     </button>
 
     <nav class="nav" aria-label="Navigation principale">
-      <a href="/SAVEURS_ET_DELICES/public-pages/index.php">
+      <a href="/index.php">
         <i class="fa-solid fa-house" aria-hidden="true"></i>
         Accueil
       </a>
 
-      <a href="#">
+      <a href="/apropos.php">
         <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
         À propos
       </a>
 
-      <a href="#">
+      <a href="/contact.php">
         <i class="fa-solid fa-envelope" aria-hidden="true"></i>
         Contacts
       </a>
     </nav>
 
-    <a href="#" class="logout" aria-label="Se déconnecter">
+    <a href="/Logout.php" class="logout" aria-label="Se déconnecter">
       <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
       Déconnexion
     </a>
@@ -114,7 +121,7 @@ $articles = $articleModel->getAll();
       <h2 id="articles-title">Gestion des articles</h2>
 
       <a
-        href="/SAVEURS_ET_DELICES/admin/articles/create.php"
+        href="/admin/articles/Create.php"
         class="btn-add"
         aria-label="Créer un nouvel article">
         <i class="fa-solid fa-plus" aria-hidden="true"></i>
@@ -179,7 +186,7 @@ $articles = $articleModel->getAll();
 
               <td data-label="Catégorie">
                 <span class="badge">
-                  <?= htmlspecialchars($article["categorie"]); ?>
+                  <?= htmlspecialchars($article["nom_categorie"] ?? ""); ?>
                 </span>
               </td>
 
@@ -200,7 +207,7 @@ $articles = $articleModel->getAll();
                 <div class="actions">
 
                   <a
-                    href="/SAVEURS_ET_DELICES/admin/articles/edit.php?id=<?= htmlspecialchars($article["id"]); ?>"
+                    href="/admin/articles/edit.php?id=<?= htmlspecialchars($article["id"]); ?>"
                     aria-label="Modifier l'article <?= htmlspecialchars($article["titre"]); ?>">
                     <i class="fa-solid fa-pen-to-square edit" aria-hidden="true"></i>
                   </a>
